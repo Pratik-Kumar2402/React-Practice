@@ -1,14 +1,25 @@
-import { useRef, useEffect } from "react";
+import { useRef, useState } from "react";
 
 function UseRefExample() {
-    const renderCount = useRef(0);
+    const [count, setCount] = useState(0);
+    const lastSavedCount = useRef(0);
 
-    useEffect(() => {
-        renderCount.current += 1;
-        console.log("Render count:", renderCount.current);
-    }, []);
+    const handleIncrement = () => {
+        lastSavedCount.current = count;
+        setCount((prev) => prev + 1);
+        console.log("Current state:", count + 1);
+        console.log("Saved in ref:", lastSavedCount.current);
+    };
 
-    return <h2>This component has rendered {renderCount.current} times</h2>;
+    return (
+        <div>
+            <p>State value: {count}</p>
+            <p>Last saved value in ref: {lastSavedCount.current}</p>
+            <button onClick={handleIncrement}>
+                Increment count
+            </button>
+        </div>
+    );
 }
 
 export default UseRefExample;

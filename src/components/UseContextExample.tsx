@@ -1,10 +1,15 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
+
+type ThemeContextType = {
+  theme: string;
+  toggleTheme: () => void;
+};
 
 // 1. Create a Context
-const ThemeContext = createContext({});
+const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 // 2. Create a Provider component
-function ThemeProvider({ children }) {
+function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState("light");
 
   const toggleTheme = () => {
@@ -20,7 +25,13 @@ function ThemeProvider({ children }) {
 
 // 3. Consume Context in a child component
 function ThemeButton() {
-  const { theme, toggleTheme } = useContext(ThemeContext);
+  const context = useContext(ThemeContext);
+
+  if (!context) {
+    return null;
+  }
+
+  const { theme, toggleTheme } = context;
 
   return (
     <button

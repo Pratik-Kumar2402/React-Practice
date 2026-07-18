@@ -1,20 +1,20 @@
-import { useState, useMemo } from "react";
+import { useMemo, useState } from "react";
+
+const fruits = ["apple", "banana", "orange", "grape", "mango"];
 
 function UseMemoExample() {
   const [search, setSearch] = useState("");
   const [count, setCount] = useState(0);
 
-  const items = ["apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango", "apple", "banana", "orange", "grape", "mango"];
-
-  // Memoized filtered list
-  const filteredItems = useMemo(() => {
-    console.log("Filtering items..."); // runs only when `search` changes
-    return items.filter(item => item.toLowerCase().includes(search.toLowerCase()));
+  const filteredFruits = useMemo(() => {
+    return fruits.filter((fruit) =>
+      fruit.toLowerCase().includes(search.toLowerCase())
+    );
   }, [search]);
 
   return (
-    <>
-      <h1>useMemo Example</h1>
+    <div>
+      <p>Type in the box to filter the fruit list.</p>
       <input
         type="text"
         placeholder="Search fruit..."
@@ -23,15 +23,15 @@ function UseMemoExample() {
       />
 
       <ul>
-        {filteredItems.map((item, index) => (
-          <li key={index}>{item}</li>
+        {filteredFruits.map((fruit) => (
+          <li key={fruit}>{fruit}</li>
         ))}
       </ul>
 
-      <button onClick={() => setCount(count + 1)}>
+      <button onClick={() => setCount((prev) => prev + 1)}>
         Re-render ({count})
       </button>
-    </>
+    </div>
   );
 }
 
